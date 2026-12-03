@@ -1,6 +1,6 @@
 /*
  *	Author:  Angeline Peng
- *  Date: 
+ *  Date: 12/3/26
 */
 
 import pkg.*;
@@ -16,7 +16,7 @@ class starter {
 		System.out.print("Enter a first name and last name with a space in the middle: ");
 		String fullName = sc.nextLine();
 
-		
+		System.out.println("The last name is: " + fullName.substring(fullName.indexOf(" ")));
 
 		
 	}

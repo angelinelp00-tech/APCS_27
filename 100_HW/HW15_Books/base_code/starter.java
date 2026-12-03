@@ -1,5 +1,5 @@
 /*
- *	Author:
+ *	Author: Angeline Peng
  *  Date:
 */
 
@@ -32,8 +32,45 @@ class starter {
 			System.out.println();
 
 			// Your code goes here.
+			if(choice.equalsIgnoreCase("file")){
+				System.out.println("\n" + textFile);
+				System.out.println("-------------------------------");
+			}
+			else if(choice.equalsIgnoreCase("print")){
+				System.out.println("-------------------------------------------------------Printing Forward------------------------------------------------------");
+				printsArray(arr);
+				System.out.println("-------------------------------------------------------Printing Forward------------------------------------------------------");
+				System.out.println("-------------------------------");
+			}
+			else if(choice.equalsIgnoreCase("printBack")){
+				System.out.println("------------------------------------------------------Printing Backward------------------------------------------------------");
+				printsArrayBack(arr);
+				System.out.println("------------------------------------------------------Printing Backward------------------------------------------------------");
+				System.out.println("-------------------------------");
+			}
+			else if(choice.equalsIgnoreCase("printNum")){
+				System.out.print("Number of words of the text you would like to print: ");
+				int words = sc.nextInt();
+				sc.nextLine();
+				System.out.println("-----------------------------------------------------Printing " + words + " Words------------------------------------------------------");
+				printsNumber(arr, words);
+				System.out.println("-----------------------------------------------------Printing " + words + " Words------------------------------------------------------");
+				System.out.println("-------------------------------");
+			}
+			else if(choice.equalsIgnoreCase("change")){
+				System.out.print("File name of the new text: ");
+				textFile = sc.nextLine();
+				arr = fillArray(textFile);
+				System.out.println("");
+			}
+			else if(choice.equalsIgnoreCase("check")){
+				
+			}
+			else if(choice.equalsIgnoreCase("common")){
+				
+			}
 
-			System.out.println("----------");
+			
 		}
 	}
 
@@ -42,7 +79,10 @@ class starter {
 		The printsArray method prints the entire array given.
 	*/
 	public static void printsArray(String[] arr){
-
+		for(int i = 0; i < arr.length; i++){
+			System.out.print(" " + arr[i]);
+		}
+		System.out.println("");
 	}
 
 
@@ -50,7 +90,10 @@ class starter {
 		The printsArrayBack method prints the entire array given in opposite order.
 	*/
 	public static void printsArrayBack(String[] arr){
-
+		for(int i = arr.length - 1; i > -1; i--){
+			System.out.print(" " + arr[i]);
+		}
+		System.out.println("");
 	}
 
 
@@ -60,7 +103,12 @@ class starter {
 			This should immediately end the method.
 	*/
 	public static void printsNumber(String[] arr, int num){
-
+		if(num < arr.length){
+			for(int i = 0; i < num; i++){
+				System.out.print(" " + arr[i]);
+			}
+			System.out.println("");
+		}
 	}
 
 
