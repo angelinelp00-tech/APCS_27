@@ -1,6 +1,6 @@
 /*
  *	Author: Angeline Peng
- *  Date:
+ *  Date: 12/3/26
 */
 
 import java.util.*;
@@ -61,13 +61,21 @@ class starter {
 				System.out.print("File name of the new text: ");
 				textFile = sc.nextLine();
 				arr = fillArray(textFile);
-				System.out.println("");
+				System.out.println("\n-------------------------------");
 			}
 			else if(choice.equalsIgnoreCase("check")){
-				
+				System.out.print("Word/phrase you would like to check for: ");
+				String WoP = sc.nextLine();
+				System.out.println("\n'" + WoP + "' was found " + checksArray(arr, WoP) + " times in " + textFile);
+				System.out.println("-------------------------------");
 			}
 			else if(choice.equalsIgnoreCase("common")){
-				
+				System.out.println("The most common word in the text is: " + mostCommon(arr));
+				System.out.println("-------------------------------");
+			}
+			else{
+				System.out.println("Invalid choice. Please try again.");
+				System.out.println("-------------------------------");
 			}
 
 			
@@ -118,8 +126,13 @@ class starter {
 		The count is returned to the call.
 	*/
 	public static int checksArray(String[] arr, String check){
-
-		return 0;	// Dummy value, delete when needed.
+		int count = 0;
+		for(String i : arr){
+			if(i.equalsIgnoreCase(check)){
+				count++;
+			}
+		}
+		return count;
 	}
 
 
@@ -130,8 +143,15 @@ class starter {
 		Do this one last!
 	*/
 	public static String mostCommon(String[] arr){
-
-		return "";	// Dummy value, delete when needed.
+		String common = arr[0];
+		int commonCount = checksArray(arr, arr[0]);
+		for(int i = 1; i < arr.length; i++){
+			if(checksArray(arr, arr[i]) > commonCount){
+				common = arr[i];
+				commonCount = checksArray(arr, arr[i]);
+			}
+		}
+		return common;	// Dummy value, delete when needed.
 	}
 
 
