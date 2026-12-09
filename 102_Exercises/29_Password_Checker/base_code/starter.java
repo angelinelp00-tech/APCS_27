@@ -29,7 +29,34 @@ class starter {
 
 		/* ----------------------------------------------------------------------------------------- */
 		// Start here, use the array passwords
-
+        int one = 0;
+        int two = 0;
+        int three = 0;
+        int zero = 0;
+        for(int e = 0; e < passwords.length; e++){
+            if(passwords[e].length() >= 8 && symbols(passwords[e])){
+                three++;
+            }
+            else if(passwords[e].length() >= 8){
+                one++;
+            }
+            else if(symbols(passwords[e])){
+                two++;
+            }
+            else{
+                zero++;
+            }
+        }
+        System.out.println("There are " + one + " passwords of strength 1 with 8 or more characters.");
+        System.out.println("There are " + two + " passwords of strength 2 with a special symbol.");
+        System.out.println("There are " + three + " passwords of strength 3 with both strength 1 and 2.");
+        System.out.println("There are " + zero + " passwords with no strength.");
 		
 	}
+    public static boolean symbols(String word){
+        if(word.contains("!") || word.contains("@") || word.contains("#") || word.contains("$") || word.contains("%") || word.contains("^") || word.contains("&") || word.contains("*")){
+            return true;
+        }
+        return false;
+    }
 }
